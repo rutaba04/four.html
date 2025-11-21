@@ -1,0 +1,53 @@
+function persistence(num) {
+  let kitniBar = 0;
+  if (num.toString().length > 1) {
+    kitniBar = 1;
+  } else if (num.toString().length <= 1) {
+    kitniBar = 0;
+  }
+  let singleNumber = num;
+  let digitsArray = singleNumber.toString().split("");
+  let digits = digitsArray.map(Number);
+  let output = digits.reduce(
+    (accumulator, currentValue) => accumulator * currentValue,
+    1
+  );
+
+  if (output.toString().length > 1) {
+    kitniBar++;
+    let output2ndDigits = output.toString().split("");
+    let output2ndDigitsArray = output2ndDigits.map(Number);
+    let output2nd = output2ndDigitsArray.reduce(
+      (accumulator, currentValue) => accumulator * currentValue,
+      1
+    );
+    if (output2nd.toString().length > 1) {
+      kitniBar++;
+      let output3rdDigits = output2nd.toString().split("");
+      let output3rdArray = output3rdDigits.map(Number);
+      let output3rd = output3rdArray.reduce(
+        (accumulator, currentValue) => accumulator * currentValue,
+        1
+      );
+
+      if (output3rd.toString().length == 1) {
+        return kitniBar;
+      } else {
+        kitniBar++;
+        let output4thDigits = output3rd.toString().split("");
+        let output4thArray = output4thDigits.map(Number);
+        let output4th = output4thArray.reduce(
+          (accumulator, currentValue) => accumulator * currentValue,
+          1
+        );
+        if (output4th.toString().length == 1) {
+          return kitniBar;
+        }
+      }
+    } else {
+      return kitniBar;
+    }
+  }else{
+    return kitniBar
+  }
+}

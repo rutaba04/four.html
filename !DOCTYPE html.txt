@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inwards Gate Pass</title>
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <link rel="stylesheet" href="one.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>INWARDS GATE PASSES</h1>
+      <button class="btn-dashboard">Dashboard</button>
+    </header>
+
+    <div class="layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <button class="side-btn vendor"><i class="fa-solid fa-user"></i> Vendor</button>
+        <button class="side-btn new"><i class="fa-solid fa-box"></i> New Item</button>
+        <button class="side-btn add"><i class="fa-solid fa-plus"></i> Add</button>
+        <button class="side-btn save"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+        <button class="side-btn print"><i class="fa-solid fa-print"></i> Print</button>
+        <button class="side-btn del"><i class="fa-solid fa-trash"></i> Delete</button>
+      </aside>
+
+      <!-- Main Section -->
+      <main class="main-card">
+        <!-- Top Section with Two Boxes -->
+        <div class="top-section">
+          <!-- Left Box -->
+          <div class="form-box left">
+            <div class="row">
+              <label>Serial No</label>
+              <input type="text" value="4" />
+              <label><input type="checkbox" /> Cancel</label>
+              <label>Date</label>
+              <input type="date" />
+            </div>
+
+            <div class="row">
+              <label>Purchase Order No.</label>
+              <input type="text" placeholder="PO No" />
+              <label>Dated</label>
+              <input type="date" />
+            </div>
+
+            <div class="row">
+              <label>Delivery Challan No.</label>
+              <input type="text" placeholder="Challan No" />
+              <label>Dated</label>
+              <input type="date" />
+            </div>
+
+            <div class="row">
+              <label>Job No & Description</label>
+              <select>
+                <option>Select Job</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Right Box -->
+          <div class="form-box right">
+            <div class="row">
+              <label>Vendor Code</label>
+              <select><option>Select</option></select>
+            </div>
+            <div class="row">
+              <label>Name</label>
+              <input type="text" placeholder="Vendor Name" />
+            </div>
+            <div class="row">
+              <label>Address</label>
+              <textarea rows="3" placeholder="Address"></textarea>
+            </div>
+            <div class="row">
+              <label>Telephone</label>
+              <input type="text" placeholder="Phone" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <table class="items">
+          <thead>
+            <tr>
+              <th>Item Code</th>
+              <th>Description</th>
+              <th>Quantity</th>
+              <th>Unit</th>
+              <th>Packing Detail</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" /></td>
+              <td><input type="text" /></td>
+              <td><input type="number" /></td>
+              <td><input type="text" /></td>
+              <td><input type="text" /></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Bottom Section -->
+        <div class="bottom-grid">
+          <div class="col">
+            <label>Inventory Location</label>
+            <select><option>Main Store</option></select>
+          </div>
+          <div class="col">
+            <label>Time of Supply</label>
+            <input type="text" placeholder="-- : --" />
+          </div>
+          <div class="col">
+            <label>Vehicle Description</label>
+            <input type="text" placeholder="Vehicle" />
+          </div>
+          <div class="col">
+            <label>Driver Name</label>
+            <input type="text" placeholder="Driver" />
+          </div>
+        </div>
+
+        <div class="remarks">
+          <label>Remarks</label>
+          <textarea rows="3" placeholder="Any remarks..."></textarea>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

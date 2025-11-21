@@ -1,0 +1,233 @@
+1. Machine Learning and Deep Learning
+👉 Example: Classifying Iris Dataset (Traditional ML)	 717534
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, classification_report
+
+iris = load_iris()
+X, y = iris.data, iris.target
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+clf = RandomForestClassifier(n_estimators=100, random_state=42)
+clf.fit(X_train, y_train)
+pred = clf.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, pred))
+print(classification_report(y_test, pred))
+________________________________________
+🧠 2. Large Language Models – Concepts and Promises
+(Conceptual — no heavy code needed, but demo below shows how to use an LLM.)
+from transformers import pipeline
+generator = pipeline("text-generation", model="distilgpt2")
+text = generator("Artificial intelligence will", max_new_tokens=40, do_sample=True)
+print(text[0]['generated_text'])
+________________________________________
+🧱 3. Neural Networks – Building Blocks for Deep Learning
+import tensorflow as tf
+from tensorflow.keras import layers, models
+
+model = models.Sequential([
+    layers.Dense(16, activation='relu', input_shape=(10,)),
+    layers.Dense(8, activation='relu'),
+    layers.Dense(1, activation='sigmoid')
+])
+model.summary()
+________________________________________
+⚙️ 4. Setting up Workstation for Generative AI
+(Install libraries before running)
+pip install numpy pandas scikit-learn tensorflow torch transformers datasets sentence-transformers
+________________________________________
+🖼️ 5. Practical: Classifying MNIST Images
+from tensorflow.keras.datasets import mnist
+from tensorflow.keras import layers, models
+
+(x_train, y_train), (x_test, y_test) = mnist.load_data()
+x_train, x_test = x_train/255.0, x_test/255.0
+x_train = x_train[..., None]; x_test = x_test[..., None]
+
+model = models.Sequential([
+    layers.Conv2D(32, 3, activation='relu', input_shape=(28,28,1)),
+    layers.MaxPool2D(),
+    layers.Flatten(),
+    layers.Dense(64, activation='relu'),
+    layers.Dense(10, activation='softmax')
+])
+
+model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy'])
+model.fit(x_train, y_train, epochs=3, validation_split=0.1)
+________________________________________
+🎬 6. Practical: Classifying Movie Reviews (Binary Classification)
+from tensorflow.keras.datasets import imdb
+from tensorflow.keras import layers, models
+from tensorflow.keras.preprocessing.sequence import pad_sequences
+
+vocab = 10000
+(x_train, y_train), (x_test, y_test) = imdb.load_data(num_words=vocab)
+x_train, x_test = pad_sequences(x_train, maxlen=200), pad_sequences(x_test, maxlen=200)
+
+model = models.Sequential([
+    layers.Embedding(vocab, 64, input_length=200),
+    layers.Bidirectional(layers.LSTM(64)),
+    layers.Dense(64, activation='relu'),
+    layers.Dense(1, activation='sigmoid')
+])
+
+model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+model.fit(x_train, y_train, epochs=2, validation_split=0.1)
+________________________________________
+📰 7. Practical: Classifying Newswires (Multiclass Classification)
+from tensorflow.keras.datasets import reuters
+from tensorflow.keras.preprocessing.sequence import pad_sequences
+from tensorflow.keras.utils import to_categorical
+
+(x_train, y_train), (x_test, y_test) = reuters.load_data(num_words=10000)
+x_train, x_test = pad_sequences(x_train, maxlen=200), pad_sequences(x_test, maxlen=200)
+
+y_train, y_test = to_categorical(y_train), to_categorical(y_test)
+model = models.Sequential([
+    layers.Embedding(10000, 64, input_length=200),
+    layers.Conv1D(64, 5, activation='relu'),
+    layers.GlobalMaxPool1D(),
+    layers.Dense(128, activation='relu'),
+    layers.Dense(y_train.shape[1], activation='softmax')
+])
+model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])
+model.fit(x_train, y_train, epochs=3, validation_split=0.1)
+________________________________________
+🧾 8. Deep Learning for Text and Sequences (RNN)
+from tensorflow.keras.preprocessing.text import Tokenizer
+from tensorflow.keras.preprocessing.sequence import pad_sequences
+
+sentences = ["AI is the future", "Deep learning is powerful"]
+tok = Tokenizer(); tok.fit_on_texts(sentences)
+seq = tok.texts_to_sequences(sentences)
+seq = pad_sequences(seq, maxlen=5)
+
+model = models.Sequential([
+    layers.Embedding(len(tok.word_index)+1, 32, input_length=5),
+    layers.SimpleRNN(64),
+    layers.Dense(1, activation='sigmoid')
+])
+model.summary()
+________________________________________
+🔁 9. Advanced Use of RNN (Stacked LSTM)
+model = models.Sequential([
+    layers.Embedding(10000, 64, input_length=200),
+    layers.LSTM(128, return_sequences=True),
+    layers.LSTM(64),
+    layers.Dense(1, activation='sigmoid')
+])
+model.summary()
+________________________________________
+🧩 10. Sequence Processing with ConvNet
+model = models.Sequential([
+    layers.Embedding(10000, 64, input_length=200),
+    layers.Conv1D(128, 5, activation='relu'),
+    layers.GlobalMaxPool1D(),
+    layers.Dense(1, activation='sigmoid')
+])
+model.summary()
+________________________________________
+🗣️ 11. Word Embedding Comparison (Pretrained vs Learned)
+import gensim.downloader as api
+from tensorflow.keras import layers, models
+import numpy as np
+
+glove = api.load("glove-wiki-gigaword-50")
+vocab = 1000
+embedding_matrix = np.random.randn(vocab, 50)
+
+model = models.Sequential([
+    layers.Embedding(vocab, 50, weights=[embedding_matrix], trainable=True),
+    layers.GlobalAveragePooling1D(),
+    layers.Dense(1, activation='sigmoid')
+])
+model.summary()
+________________________________________
+📘 12. BERT for Text Classification
+from transformers import AutoTokenizer, AutoModelForSequenceClassification, pipeline
+tokenizer = AutoTokenizer.from_pretrained("distilbert-base-uncased")
+model = AutoModelForSequenceClassification.from_pretrained("distilbert-base-uncased")
+nlp = pipeline("sentiment-analysis", model=model, tokenizer=tokenizer)
+print(nlp("I love using transformers!"))
+________________________________________
+⚡ 13. Introduction to Transformers (Architecture Demo)
+from transformers import AutoModel
+model = AutoModel.from_pretrained("bert-base-uncased")
+print(model)
+________________________________________
+💬 14. Transformers for Text Classification
+from transformers import pipeline
+clf = pipeline("text-classification", model="distilbert-base-uncased-finetuned-sst-2-english")
+print(clf("This movie was awesome!"))
+________________________________________
+🔁 15. Transformers for Seq2Seq (T5 Example)
+from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+tokenizer = AutoTokenizer.from_pretrained("t5-small")
+model = AutoModelForSeq2SeqLM.from_pretrained("t5-small")
+
+input_text = "summarize: The quick brown fox jumps over the lazy dog."
+inputs = tokenizer(input_text, return_tensors="pt")
+output = model.generate(**inputs, max_new_tokens=50)
+print(tokenizer.decode(output[0], skip_special_tokens=True))
+________________________________________
+🤖 16. Understanding and Implementation of GPT-2
+from transformers import AutoTokenizer, AutoModelForCausalLM
+tokenizer = AutoTokenizer.from_pretrained("gpt2")
+model = AutoModelForCausalLM.from_pretrained("gpt2")
+
+inputs = tokenizer("AI will change the world because", return_tensors="pt")
+output = model.generate(**inputs, max_new_tokens=40)
+print(tokenizer.decode(output[0], skip_special_tokens=True))
+________________________________________
+🧠 17. Using GPT in Projects
+from transformers import pipeline
+generator = pipeline("text-generation", model="gpt2")
+print(generator("Write a short story about robots and humans:", max_new_tokens=60))
+________________________________________
+🔤 18. LLM Foundation Models – Tokenizers
+from transformers import AutoTokenizer
+tok = AutoTokenizer.from_pretrained("bert-base-uncased")
+encoded = tok("Large Language Models are amazing!", return_tensors="pt")
+print(encoded)
+________________________________________
+🧬 19. Embedding Vectors (Sentence Transformers)
+from sentence_transformers import SentenceTransformer
+model = SentenceTransformer('all-MiniLM-L6-v2')
+sentences = ["AI is powerful.", "Artificial intelligence is strong."]
+emb = model.encode(sentences)
+print(emb.shape)
+________________________________________
+🧱 20. Revisiting Transformer Architecture
+(Concept only – Multi-head attention, layer normalization, feedforward layers)
+________________________________________
+🌐 21. Types of Transformer-based Models
+Type	Examples	Task
+Encoder-only	BERT	Classification
+Decoder-only	GPT	Text Generation
+Encoder-Decoder	T5, BART	Translation, Summarization
+________________________________________
+📚 22. Pretraining Dataset (Build Causal LM Dataset)
+from transformers import AutoTokenizer
+import json
+
+texts = ["Artificial intelligence is amazing.", "Machine learning changes the world."]
+tokenizer = AutoTokenizer.from_pretrained("gpt2")
+block_size = 64
+
+all_ids = []
+for t in texts:
+    ids = tokenizer.encode(t, add_special_tokens=True)
+    all_ids.extend(ids + [tokenizer.eos_token_id])
+
+blocks = []
+for i in range(0, len(all_ids)-block_size+1, block_size):
+    blocks.append({"input_ids": all_ids[i:i+block_size]})
+
+with open("pretrain_dataset.jsonl", "w") as f:
+    for b in blocks:
+        f.write(json.dumps(b) + "\n")
+
+print(f"Saved {len(blocks)} blocks for pretraining.")
+
